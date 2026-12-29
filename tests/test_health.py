@@ -1,0 +1,17 @@
+"""
+Test for the health endpoint of the API 
+"""
+
+from fastapi.testclient import TestClient
+
+from relay.main import app
+
+client = TestClient(app)
+
+def test_health():
+    response = client.get("/health")
+    assert response.status_code == 200 
+    assert response.json() == {"status": "healthy"}
+
+
+
